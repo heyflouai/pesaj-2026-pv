@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesaj 2026 - Puerto Vallarta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #060910;
+      --surface:    #0D1219;
+      --card:       #141B27;
+      --border:     #1C2539;
+      --border-hi:  #2A3D6A;
+      --accent:     #6B5CE7;
+      --accent-lt:  #A855F7;
+      --accent-glow:rgba(107,92,231,0.14);
+      --gold:       #D4AF37;
+      --gold-dim:   rgba(212,175,55,0.12);
+      --green:      #34D399;
+      --green-dim:  rgba(52,211,153,0.10);
+      --red:        #F87171;
+      --red-dim:    rgba(248,113,113,0.10);
+      --text:       #E4EAF4;
+      --text-muted: #64748B;
+      --text-dim:   #334155;
+      --radius:     16px;
+      --radius-sm:  10px;
+      --tr:         0.2s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px 14px 80px;
+      background-image:
+        radial-gradient(ellipse 90% 40% at 50% -8%, rgba(107,92,231,0.07) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 25% at 85% 100%, rgba(168,85,247,0.04) 0%, transparent 45%);
+    }
+
+    .wrapper { width: 100%; max-width: 500px; }
+
+    /* ─── HEADER ───────────────────────────────── */
+    .header { text-align: center; padding: 20px 0 16px; }
+    .header-logo {
+      width: 120px; height: auto; margin: 0 auto 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .header-logo img { width: 100%; height: auto; }
+    .header h1 {
+      font-family: 'Fraunces', serif; font-size: 24px; font-weight: 600;
+      color: var(--gold); line-height: 1.2; letter-spacing: -0.3px;
+    }
+    .header-sub {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-top: 5px; padding: 3px 10px;
+      background: var(--gold-dim); border: 1px solid rgba(212,175,55,0.18);
+      border-radius: 16px; font-size: 11px; font-weight: 500;
+      color: var(--gold); letter-spacing: 0.3px;
+    }
+
+    /* ─── CARD ──────────────────────────────────── */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 10px;
+      transition: border-color var(--tr);
+    }
+    .card:focus-within { border-color: var(--border-hi); }
+
+    /* ─── TYPE TOGGLE ──────────────────────────── */
+    .type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .type-btn {
+      padding: 14px 10px; border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm); background: var(--surface);
+      color: var(--text-muted); font-family: 'Outfit', sans-serif;
+      font-size: 14px; font-weight: 500; cursor: pointer;
+      transition: all var(--tr); display: flex; align-items: center;
+      justify-content: center; gap: 7px; user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .type-btn .icon { font-size: 17px; }
+    .type-btn.active-ingreso {
+      border-color: var(--green); background: var(--green-dim);
+      color: var(--green); box-shadow: 0 0 0 1px var(--green);
+    }
+    .type-btn.active-gasto {
+      border-color: var(--red); background: var(--red-dim);
+      color: var(--red); box-shadow: 0 0 0 1px var(--red);
+    }
+    .type-btn:hover:not(.active-ingreso):not(.active-gasto) {
+      border-color: var(--border-hi); color: var(--text);
+    }
+
+    /* ─── INPUTS ────────────────────────────────── */
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    label {
+      display: block; font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 6px;
+    }
+    label .req { color: var(--accent-lt); margin-left: 2px; }
+
+    input[type="date"], input[type="number"], input[type="text"], select, textarea {
+      width: 100%; background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+      color: var(--text); font-family: 'Outfit', sans-serif;
+      font-size: 14px; padding: 11px 13px; outline: none;
+      transition: border-color var(--tr), box-shadow var(--tr);
+      appearance: none; -webkit-appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    input::placeholder, textarea::placeholder { color: var(--text-dim); }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M.5.5l5 5 5-5' stroke='%2364748B' stroke-width='1.3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 13px center;
+      padding-right: 36px; cursor: pointer;
+    }
+    select:disabled { opacity: 0.35; cursor: not-allowed; }
+    textarea { resize: none; height: 68px; line-height: 1.5; }
+
+    /* ─── AMOUNT ROW ───────────────────────────── */
+    .amount-row { display: flex; gap: 0; }
+    .amount-row input {
+      flex: 1; border-radius: var(--radius-sm) 0 0 var(--radius-sm); border-right: none;
+    }
+    .amount-row input:focus { border-right: none; z-index: 1; position: relative; }
+    .currency-toggle {
+      display: flex; border: 1.5px solid var(--border);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      overflow: hidden; min-width: 94px;
+    }
+    .currency-btn {
+      flex: 1; background: var(--surface); border: none;
+      color: var(--text-muted); font-family: 'Outfit', sans-serif;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: all var(--tr); padding: 0 9px; letter-spacing: 0.4px;
+      user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    .currency-btn + .currency-btn { border-left: 1px solid var(--border); }
+    .currency-btn.active { background: var(--accent); color: #fff; }
+
+    .fx-preview {
+      margin-top: 6px; font-size: 11px; color: var(--text-muted);
+      display: flex; align-items: center; gap: 5px;
+      min-height: 16px; transition: opacity var(--tr);
+    }
+    .fx-preview.visible { opacity: 1; }
+    .fx-preview.hidden { opacity: 0; }
+    .fx-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent-lt); flex-shrink: 0; }
+    .fx-amount { color: var(--accent-lt); font-weight: 500; }
+
+    /* ─── GRID ──────────────────────────────────── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 380px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* ─── SECTION DIVIDER ──────────────────────── */
+    .section-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 1.8px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ─── CONDITIONAL SECTIONS ─────────────────── */
+    .cond-section {
+      overflow: hidden; max-height: 0; opacity: 0;
+      transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1), opacity 0.25s ease;
+    }
+    .cond-section.show { max-height: 900px; opacity: 1; }
+
+    /* ─── HINT BOX ─────────────────────────────── */
+    .hint-box {
+      display: none; margin-top: 5px; margin-bottom: 10px;
+      padding: 7px 10px; background: rgba(107,92,231,0.07);
+      border: 1px solid rgba(107,92,231,0.14);
+      border-radius: var(--radius-sm); font-size: 11px;
+      color: var(--accent-lt); line-height: 1.45;
+    }
+    .hint-box.show { display: block; }
+
+    /* ─── BUTTONS ──────────────────────────────── */
+    .submit-btn {
+      width: 100%; padding: 15px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-lt));
+      color: #fff; border: none; border-radius: var(--radius-sm);
+      font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: all var(--tr);
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      margin-top: 4px; position: relative; overflow: hidden;
+    }
+    .submit-btn::before { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0); transition: background var(--tr); }
+    .submit-btn:hover::before { background: rgba(255,255,255,0.08); }
+    .submit-btn:active::before { background: rgba(0,0,0,0.08); }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .submit-btn.loading .btn-text { display: none; }
+    .submit-btn .spinner { display: none; }
+    .submit-btn.loading .spinner {
+      display: block; width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.25); border-top-color: #fff;
+      border-radius: 50%; animation: spin 0.65s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── SUCCESS ──────────────────────────────── */
+    .success-screen { display: none; text-align: center; padding: 36px 18px; }
+    .success-screen.show { display: block; }
+    .success-icon { font-size: 48px; margin-bottom: 12px; animation: pop 0.4s cubic-bezier(0.175,0.885,0.32,1.275); }
+    @keyframes pop { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .success-screen h2 {
+      font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600;
+      color: var(--green); margin-bottom: 5px;
+    }
+    .success-screen p { color: var(--text-muted); font-size: 13px; margin-bottom: 18px; }
+    .success-detail {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px;
+      text-align: left; margin-bottom: 18px; font-size: 12px; color: var(--text-muted);
+    }
+    .success-detail .row { display: flex; justify-content: space-between; padding: 3px 0; gap: 8px; }
+    .success-detail .row span:first-child { flex-shrink: 0; }
+    .success-detail .row span:last-child { color: var(--text); font-weight: 500; text-align: right; }
+    .success-detail .row.clr-green span:last-child { color: var(--green); }
+    .success-detail .row.clr-red span:last-child { color: var(--red); }
+
+    .success-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary-action {
+      background: linear-gradient(135deg, var(--accent), var(--accent-lt));
+      border: none; color: #fff; padding: 12px 22px; border-radius: var(--radius-sm);
+      font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all var(--tr); display: flex; align-items: center; gap: 6px;
+    }
+    .btn-primary-action:hover { filter: brightness(1.08); }
+    .btn-secondary-action {
+      background: transparent; border: 1.5px solid var(--border); color: var(--text-muted);
+      padding: 12px 22px; border-radius: var(--radius-sm);
+      font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: all var(--tr); display: flex; align-items: center; gap: 6px;
+    }
+    .btn-secondary-action:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ─── TOAST ─────────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 20px; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--red); color: #fff;
+      padding: 10px 18px; border-radius: var(--radius-sm);
+      font-size: 12px; font-weight: 500;
+      max-width: 320px; width: calc(100% - 28px); text-align: center;
+      transition: transform 0.3s cubic-bezier(0.175,0.885,0.32,1.275);
+      z-index: 1000; box-shadow: 0 6px 24px rgba(248,113,113,0.25);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ─── FOOTER ────────────────────────────────── */
+    .footer { text-align: center; margin-top: 20px; padding: 14px 0; }
+    .footer-event { font-size: 10px; color: var(--text-dim); letter-spacing: 0.5px; margin-bottom: 6px; }
+    .footer-brand {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10px; color: var(--text-dim); text-decoration: none;
+      transition: color var(--tr); letter-spacing: 0.2px;
+    }
+    .footer-brand:hover { color: var(--accent-lt); }
+    .footer-brand svg { width: 13px; height: 9px; }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-logo">
+      <img src="https://heyflou.com/assets/heyflou-logo-new-9MAiMHaw.png" alt="HeyFlou">
+    </div>
+    <h1>Pesaj 2026 - Puerto Vallarta</h1>
+    <div class="header-sub">🕎 Control Financiero</div>
+  </div>
+
+  <!-- ═══ FORM ═══ -->
+  <div class="card" id="formCard">
+
+    <div class="field">
+      <label>Tipo de movimiento <span class="req">*</span></label>
+      <div class="type-toggle">
+        <button type="button" class="type-btn" id="btnIngreso" onclick="setType('Ingreso')"><span class="icon">📥</span> Ingreso</button>
+        <button type="button" class="type-btn" id="btnGasto" onclick="setType('Gasto')"><span class="icon">📤</span> Gasto</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Fecha <span class="req">*</span></label>
+      <input type="date" id="date" required>
+    </div>
+
+    <div class="field">
+      <label>Monto original <span class="req">*</span></label>
+      <div class="amount-row">
+        <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal" oninput="updateFx()">
+        <div class="currency-toggle">
+          <button type="button" class="currency-btn" id="btnMXN" onclick="setCur('MXN')">MXN</button>
+          <button type="button" class="currency-btn" id="btnUSD" onclick="setCur('USD')">USD</button>
+        </div>
+      </div>
+      <div class="fx-preview hidden" id="fxPrev"><div class="fx-dot"></div><span id="fxText"></span></div>
+    </div>
+
+    <!-- ═══ INGRESO ═══ -->
+    <div class="cond-section" id="secIngreso">
+      <div class="section-label">Detalles del ingreso</div>
+      <div class="field"><label>Pagador <span class="req">*</span></label><input type="text" id="pagador" placeholder="Ej: Familia Cohen, David Levy…"></div>
+      <div class="field"><label>Concepto <span class="req">*</span></label><input type="text" id="concepto" placeholder="Ej: Cuota evento, Aportación Sefer Tora…"></div>
+      <div class="field">
+        <label>Método de pago <span class="req">*</span></label>
+        <select id="payIngreso"><option value="">Selecciona…</option><option value="Efectivo">Efectivo</option><option value="Tarjeta de Crédito">Tarjeta de Crédito</option><option value="Transferencia">Transferencia</option><option value="Cheque">Cheque</option></select>
+      </div>
+      <div class="field"><label>Notas (opcional)</label><textarea id="notasIng" placeholder="Ej: Pago parcial, referencia bancaria…"></textarea></div>
+    </div>
+
+    <!-- ═══ GASTO ═══ -->
+    <div class="cond-section" id="secGasto">
+      <div class="section-label">Detalles del gasto</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Categoría <span class="req">*</span></label>
+          <select id="category" onchange="updateSubs()">
+            <option value="">Selecciona…</option>
+            <option value="Templo">🕍 Templo</option>
+            <option value="Cocina">👨‍🍳 Cocina</option>
+            <option value="Comida">🍽️ Comida</option>
+            <option value="Entretenimiento">🎉 Entretenimiento</option>
+            <option value="Promocionales">📦 Promocionales</option>
+            <option value="Decoración">🎨 Decoración</option>
+            <option value="Gasto de Hotel">🏨 Gasto de Hotel</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Subcategoría <span class="req">*</span></label>
+          <select id="subcategory" disabled><option value="">Primero categoría</option></select>
+        </div>
+      </div>
+      <div class="hint-box" id="travelHint">✈️ <strong>Tip:</strong> En descripción anota viajero, ruta (CDMX→PVR), aerolínea/hotel y fechas.</div>
+      <div class="field"><label>Descripción <span class="req">*</span></label><input type="text" id="descGasto" placeholder="Ej: Vuelo Chef Mario CDMX→PVR Volaris 15-20 abr…"></div>
+      <div class="field">
+        <label>Método de pago <span class="req">*</span></label>
+        <select id="payGasto"><option value="">Selecciona…</option><option value="Efectivo">Efectivo</option><option value="Tarjeta de Crédito">Tarjeta de Crédito</option><option value="Transferencia">Transferencia</option><option value="Cheque">Cheque</option></select>
+      </div>
+      <div class="field"><label>Notas (opcional)</label><textarea id="notasGasto" placeholder="Ej: Factura pendiente, reembolso, ref booking…"></textarea></div>
+    </div>
+
+    <div class="field" id="submitField" style="display:none; margin-top:6px;">
+      <button type="button" class="submit-btn" id="submitBtn" onclick="submitForm()">
+        <div class="spinner"></div><span class="btn-text">Registrar transacción</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ SUCCESS ═══ -->
+  <div class="card success-screen" id="successCard">
+    <div class="success-icon">✅</div>
+    <h2>¡Registrado!</h2>
+    <p>La transacción fue guardada correctamente.</p>
+    <div class="success-detail" id="successDetail"></div>
+    <div class="success-actions">
+      <button class="btn-primary-action" onclick="resetFull()"><span>+</span> Nuevo registro</button>
+      <button class="btn-secondary-action" onclick="resetKeepType()"><span>↻</span> Mismo tipo</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-event">Pesaj 2026 · Puerto Vallarta</div>
+    <a href="https://heyflou.com" target="_blank" class="footer-brand">
+      <svg viewBox="0 0 100 60" fill="none"><path d="M8 42C12 42 16 46 20 36C26 22 30 18 36 30C42 42 46 50 52 28C56 12 60 18 66 24C72 30 76 18 82 14C86 10 92 18 92 18" stroke="url(#hfg)" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="8" cy="42" r="3.5" fill="#6B9FFF"/><circle cx="92" cy="18" r="3.5" fill="#A855F7"/><defs><linearGradient id="hfg" x1="8" y1="30" x2="92" y2="30"><stop stop-color="#6B9FFF"/><stop offset="1" stop-color="#A855F7"/></linearGradient></defs></svg>
+      Powered by HeyFlou
+    </a>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══ CONFIG ═══
+const WEBHOOK_URL   = 'https://aidirected.app.n8n.cloud/webhook/pesaj-2026';
+const WEBHOOK_TOKEN = 'PESAJ_2026_SECRET_TOKEN';
+const FX_RATE       = 20.50;
+
+// ═══ SUBCATEGORIES (exact match to Google Sheet validations) ═══
+const SUBS = {
+  'Templo':          ['Vuelos','Estancia','Sefer Tora','Otro'],
+  'Cocina':          ['Salarios','Vuelos','Estancia','Insumos','Otro'],
+  'Comida':          ['Americano','Mexicano','Bebidas','Otro'],
+  'Entretenimiento': ['General'],
+  'Promocionales':   ['General'],
+  'Decoración':      ['General'],
+  'Gasto de Hotel':  ['General'],
+};
+
+// ═══ STATE ═══
+let curType = null, curCurrency = 'MXN', lastPayload = null;
+
+// ═══ INIT ═══
+document.addEventListener('DOMContentLoaded', () => { setToday(); setCur('MXN'); });
+function setToday() {
+  const d = new Date();
+  document.getElementById('date').value = `${d.getFullYear()}-${S(d.getMonth()+1)}-${S(d.getDate())}`;
+}
+function S(n) { return String(n).padStart(2,'0'); }
+function F(n) { return Number(n).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+// ═══ TYPE ═══
+function setType(t) {
+  curType = t;
+  document.getElementById('btnIngreso').className = 'type-btn'+(t==='Ingreso'?' active-ingreso':'');
+  document.getElementById('btnGasto').className   = 'type-btn'+(t==='Gasto'  ?' active-gasto':'');
+  document.getElementById('secIngreso').classList.toggle('show', t==='Ingreso');
+  document.getElementById('secGasto').classList.toggle('show', t==='Gasto');
+  document.getElementById('submitField').style.display = 'block';
+}
+
+// ═══ CURRENCY ═══
+function setCur(c) {
+  curCurrency = c;
+  document.getElementById('btnMXN').classList.toggle('active', c==='MXN');
+  document.getElementById('btnUSD').classList.toggle('active', c==='USD');
+  updateFx();
+}
+function updateFx() {
+  const a = parseFloat(document.getElementById('amount').value);
+  const p = document.getElementById('fxPrev'), t = document.getElementById('fxText');
+  if (!a || a<=0) { p.classList.remove('visible'); p.classList.add('hidden'); return; }
+  let cv, lb;
+  if (curCurrency==='MXN') { cv=(a/FX_RATE).toFixed(2); lb=`≈ <span class="fx-amount">$${F(cv)} USD</span> · TC: $${FX_RATE}`; }
+  else { cv=(a*FX_RATE).toFixed(2); lb=`≈ <span class="fx-amount">$${F(cv)} MXN</span> · TC: $${FX_RATE}`; }
+  t.innerHTML = lb; p.classList.remove('hidden'); p.classList.add('visible');
+}
+
+// ═══ SUBCATEGORIES ═══
+function updateSubs() {
+  const cat = document.getElementById('category').value;
+  const sel = document.getElementById('subcategory');
+  const subs = SUBS[cat] || [];
+  sel.innerHTML = ''; hideTH();
+  if (!cat) { sel.innerHTML='<option value="">Primero categoría</option>'; sel.disabled=true; return; }
+  if (subs.length===1) { sel.innerHTML=`<option value="${subs[0]}">${subs[0]}</option>`; sel.disabled=false; }
+  else {
+    sel.innerHTML='<option value="">Selecciona…</option>';
+    subs.forEach(s => { const o=document.createElement('option'); o.value=s; o.textContent=s; sel.appendChild(o); });
+    sel.disabled=false;
+  }
+  sel.onchange = checkTH;
+}
+function checkTH() {
+  const s = document.getElementById('subcategory').value;
+  document.getElementById('travelHint').classList.toggle('show', s==='Vuelos'||s==='Estancia');
+}
+function hideTH() { document.getElementById('travelHint').classList.remove('show'); }
+
+// ═══ VALIDATE ═══
+function validate() {
+  if (!curType) return 'Selecciona si es Ingreso o Gasto';
+  if (!document.getElementById('date').value) return 'La fecha es requerida';
+  const a = parseFloat(document.getElementById('amount').value);
+  if (!a||a<=0) return 'Ingresa un monto válido';
+  if (curType==='Ingreso') {
+    if (!document.getElementById('pagador').value.trim()) return '¿Quién pagó?';
+    if (!document.getElementById('concepto').value.trim()) return 'Ingresa el concepto';
+    if (!document.getElementById('payIngreso').value) return 'Selecciona método de pago';
+  }
+  if (curType==='Gasto') {
+    if (!document.getElementById('category').value) return 'Selecciona categoría';
+    if (!document.getElementById('subcategory').value) return 'Selecciona subcategoría';
+    if (!document.getElementById('descGasto').value.trim()) return 'Agrega una descripción';
+    if (!document.getElementById('payGasto').value) return 'Selecciona método de pago';
+  }
+  return null;
+}
+
+// ═══ SUBMIT ═══
+async function submitForm() {
+  const err = validate();
+  if (err) { showToast(err); return; }
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading'); btn.disabled = true;
+
+  const p = { type: curType, date: document.getElementById('date').value, amount: parseFloat(document.getElementById('amount').value), currency: curCurrency };
+  if (curType==='Ingreso') {
+    p.pagador = document.getElementById('pagador').value.trim();
+    p.concepto = document.getElementById('concepto').value.trim();
+    p.payment_method = document.getElementById('payIngreso').value;
+    p.notas = document.getElementById('notasIng').value.trim();
+  } else {
+    p.category = document.getElementById('category').value;
+    p.subcategory = document.getElementById('subcategory').value;
+    p.description = document.getElementById('descGasto').value.trim();
+    p.payment_method = document.getElementById('payGasto').value;
+    p.notas = document.getElementById('notasGasto').value.trim();
+  }
+  lastPayload = p;
+
+  try {
+    const r = await fetch(WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json','X-Webhook-Token':WEBHOOK_TOKEN}, body:JSON.stringify(p) });
+    if (!r.ok) throw new Error(`Error ${r.status}`);
+    let data = {}; try { data = await r.json(); } catch(e) {}
+    showSuccess(p, data);
+  } catch(e) {
+    console.error(e);
+    showToast('Error al enviar. Verifica tu conexión.');
+  } finally { btn.classList.remove('loading'); btn.disabled=false; }
+}
+
+// ═══ SUCCESS ═══
+function showSuccess(p, srv) {
+  document.getElementById('formCard').style.display = 'none';
+  const sc = document.getElementById('successCard');
+  sc.style.display=''; sc.classList.add('show');
+
+  const df = new Date(p.date+'T12:00:00').toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'});
+  const tc = p.type==='Ingreso'?'clr-green':'clr-red';
+
+  let h = `<div class="row ${tc}"><span>Tipo</span><span>${p.type}</span></div>
+    <div class="row"><span>Fecha</span><span>${df}</span></div>
+    <div class="row"><span>Monto</span><span>$${F(p.amount)} ${p.currency}</span></div>`;
+
+  if (p.type==='Ingreso') {
+    h += `<div class="row"><span>Pagador</span><span>${p.pagador}</span></div>
+      <div class="row"><span>Concepto</span><span>${p.concepto}</span></div>
+      <div class="row"><span>Método</span><span>${p.payment_method}</span></div>`;
+    if (p.notas) h += `<div class="row"><span>Notas</span><span>${p.notas}</span></div>`;
+  } else {
+    h += `<div class="row"><span>Categoría</span><span>${p.category} · ${p.subcategory}</span></div>
+      <div class="row"><span>Descripción</span><span>${p.description}</span></div>
+      <div class="row"><span>Método</span><span>${p.payment_method}</span></div>`;
+    if (p.notas) h += `<div class="row"><span>Notas</span><span>${p.notas}</span></div>`;
+  }
+
+  if (srv && srv.monto_mxn) h += `<div class="row"><span>Convertido</span><span>$${F(srv.monto_mxn)} MXN / $${F(srv.monto_usd)} USD</span></div>`;
+  document.getElementById('successDetail').innerHTML = h;
+}
+
+// ═══ RESET ═══
+function resetFull() { showForm(); curType=null; curCurrency='MXN';
+  document.getElementById('btnIngreso').className='type-btn';
+  document.getElementById('btnGasto').className='type-btn';
+  document.getElementById('secIngreso').classList.remove('show');
+  document.getElementById('secGasto').classList.remove('show');
+  document.getElementById('submitField').style.display='none';
+  clearFields(); setCur('MXN'); setToday();
+}
+
+function resetKeepType() { showForm(); clearFields(); setCur('MXN'); setToday();
+  if (lastPayload) {
+    setType(lastPayload.type);
+    if (lastPayload.type==='Gasto' && lastPayload.category) {
+      document.getElementById('category').value = lastPayload.category;
+      updateSubs();
+    }
+  }
+}
+
+function showForm() {
+  document.getElementById('formCard').style.display='';
+  const sc = document.getElementById('successCard'); sc.style.display='none'; sc.classList.remove('show');
+}
+
+function clearFields() {
+  ['amount','pagador','concepto','descGasto'].forEach(id => document.getElementById(id).value='');
+  ['payIngreso','payGasto','notasIng','notasGasto'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('category').value='';
+  document.getElementById('subcategory').innerHTML='<option value="">Primero categoría</option>';
+  document.getElementById('subcategory').disabled=true;
+  hideTH();
+  document.getElementById('fxPrev').classList.remove('visible');
+  document.getElementById('fxPrev').classList.add('hidden');
+}
+
+// ═══ TOAST ═══
+let tt;
+function showToast(m) {
+  const t=document.getElementById('toast'); t.textContent=m; t.className='toast show';
+  clearTimeout(tt); tt=setTimeout(()=>{t.className='toast';},3500);
+}
+</script>
+</body>
+</html>
